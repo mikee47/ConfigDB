@@ -167,7 +167,7 @@ public:
 			REQUIRE(props.asC() == const_number_t{3.14159e17});
 		}
 
-		TEST_CASE("Json import")
+		TEST_CASE("Json import: props-only")
 		{
 			TestConfigUnion::Root::UnionProps::OuterUpdater props(db);
 
@@ -185,6 +185,16 @@ public:
 		TestConfigUnion::Root root(db);
 		String json = exportObject(root);
 		CHECK_EQ(json, json::union_test_root_json);
+
+		TEST_CASE("Json import: objects+props")
+		{
+			TestConfigUnion::Root::Color3::OuterUpdater color3(db);
+
+			DEFINE_FSTR_LOCAL(stringProp, "{\"id\":\"This is an imported ID\"}")
+			importObject(color3, stringProp);
+			String s = exportObject(color3);
+			REQUIRE_EQ(s, stringProp);
+		}
 
 		TEST_CASE("Union with array with defaults")
 		{

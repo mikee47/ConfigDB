@@ -251,7 +251,7 @@ Property Object::findProperty(const char* name, size_t length)
 		return {};
 	}
 	if(ti.type == ObjectType::Union) {
-		static_cast<Union*>(this)->setTag(index);
+		static_cast<Union*>(this)->setTag(ti.objectCount + index);
 	}
 	return {*this, unsigned(index)};
 }
