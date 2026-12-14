@@ -41,7 +41,11 @@ PoolData& PoolData::operator=(const PoolData& other)
 	itemSize = other.itemSize;
 	if(getCapacity()) {
 		buffer = malloc(usage());
-		memcpy(buffer, other.buffer, count * itemSize);
+		if(buffer) {
+			memcpy(buffer, other.buffer, count * itemSize);
+		} else {
+			count = space = itemSize = 0;
+		}
 	}
 	return *this;
 }
