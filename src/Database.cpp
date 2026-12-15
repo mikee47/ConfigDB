@@ -176,6 +176,7 @@ StoreUpdateRef Database::lockStore(StoreRef& store)
 	// Store is in use elsewhere, so load a copy from storage
 	store = std::make_shared<Store>(*store);
 	weakRef = store;
+	store->weakref = store;
 	writeCache.store = store;
 	return store;
 }
