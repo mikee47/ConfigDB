@@ -172,12 +172,12 @@ public:
 			TestConfigUnion::Root::UnionProps::OuterUpdater props(db);
 
 			DEFINE_FSTR_LOCAL(stringProp, "{\"a\":\"This is an imported value\"}")
-			importObject(props, stringProp);
+			REQUIRE(importObject(props, stringProp));
 			String s = exportObject(props);
 			REQUIRE_EQ(s, stringProp);
 
 			DEFINE_FSTR_LOCAL(numProp, "{\"c\":3.14159e17}")
-			importObject(props, numProp);
+			REQUIRE(importObject(props, numProp));
 			s = exportObject(props);
 			REQUIRE_EQ(s, numProp);
 		}
@@ -191,7 +191,7 @@ public:
 			TestConfigUnion::Root::Color3::OuterUpdater color3(db);
 
 			DEFINE_FSTR_LOCAL(stringProp, "{\"id\":\"This is an imported ID\"}")
-			importObject(color3, stringProp);
+			REQUIRE(importObject(color3, stringProp));
 			String s = exportObject(color3);
 			REQUIRE_EQ(s, stringProp);
 		}
